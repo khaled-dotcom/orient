@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" fill="none">
+  <!-- Orient Logo Icon -->
+  <g transform="translate(0, 0)">
+    <!-- Bottom-left chevron -->
+    <path d="M20 55 L35 40 L20 25 L10 35 L20 45 L10 55 Z" fill="#2EA3E0"/>
+    <!-- Top-right chevron -->
+    <path d="M35 40 L50 25 L35 10 L25 20 L35 30 L25 40 Z" fill="#2EA3E0"/>
+    <!-- Center diamond -->
+    <path d="M30 35 L35 30 L40 35 L35 40 Z" fill="white"/>
+  </g>
+  <!-- Orient Text -->
+  <text x="65" y="52" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="42" fill="#003D7A">orient</text>
+</svg>

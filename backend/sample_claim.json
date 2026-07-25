@@ -1,0 +1,14 @@
+{
+  "customer_name": "Ahmed Ali",
+  "policy_number": "POL-2026-1001",
+  "vehicle_brand": "Toyota",
+  "vehicle_model": "Corolla",
+  "vehicle_year": 2022,
+  "claim_amount": 125000,
+  "previous_claims": 3,
+  "policy_age_days": 42,
+  "accident_type": "collision",
+  "police_report": true,
+  "photos_attached": true,
+  "description": "Front bumper and left headlight damage after a collision."
+}
