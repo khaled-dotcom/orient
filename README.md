@@ -271,7 +271,16 @@ smartclaim-ai-v0.3/
 | npm        | 9+               | `npm --version`       |
 | Docker     | latest           | `docker --version`    |
 
-### 1. Run with Docker (Recommended)
+### 1. Clone the Repository
+
+To get started, clone the repository to your local machine:
+
+```bash
+git clone https://github.com/khaled-dotcom/orient.git
+cd orient
+```
+
+### 2. Run with Docker (Recommended)
 
 The easiest way to get the project running is using Docker Compose:
 
@@ -285,7 +294,7 @@ The application will be available at:
 
 > **Note:** Login using `admin` / `password`.
 
-### 2. Run Locally (Without Docker)
+### 3. Run Locally (Without Docker)
 
 #### Backend Setup
 
