@@ -5,15 +5,18 @@ import {
   CalendarDays,
   Camera,
   Car,
+  Check,
   CheckCircle2,
   ClipboardList,
   FileText,
   ShieldCheck,
   UserRound,
+  X,
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
+import { useAuth } from "../context/AuthContext";
 import type { Analysis, Claim } from "../types";
 
 interface ClaimDetailsProps {
@@ -58,9 +61,24 @@ export default function ClaimDetails({
 
   const claim = claims.find((item) => item.id === claimId);
 
+  const { user } = useAuth();
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState("");
+  const [updatingStatus, setUpdatingStatus] = useState(false);
+
+  async function handleStatusUpdate(status: string) {
+    if (!claim) return;
+    try {
+      setUpdatingStatus(true);
+      await api.updateClaimStatus(claim.id, status);
+      await onRefresh();
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Failed to update status");
+    } finally {
+      setUpdatingStatus(false);
+    }
+  }
 
   async function analyzeClaim() {
     if (!claim) return;
@@ -433,14 +451,28 @@ export default function ClaimDetails({
                 </div>
               </div>
 
-              <div className="timeline-item upcoming">
+              <div className={`timeline-item ${['approved', 'rejected'].includes(claim.status) ? 'completed' : 'upcoming'}`}>
                 <span className="timeline-marker">
                   <UserRound size={14} />
                 </span>
 
                 <div>
                   <strong>Reviewer decision</strong>
-                  <span>Pending authorized review</span>
+                  {['approved', 'rejected'].includes(claim.status) ? (
+                    <span className="capitalize">Decision made: {formatLabel(claim.status)}</span>
+                  ) : (
+                    <span>Pending authorized review</span>
+                  )}
+                  {user?.role === 'admin' && !['approved', 'rejected'].includes(claim.status) && (
+                    <div style={{ marginTop: '10px', display: 'flex', gap: '8px' }}>
+                       <button className="primary-btn" disabled={updatingStatus} onClick={() => void handleStatusUpdate('approved')}>
+                         <Check size={16} /> Approve
+                       </button>
+                       <button className="secondary-btn" disabled={updatingStatus} onClick={() => void handleStatusUpdate('rejected')}>
+                         <X size={16} /> Reject
+                       </button>
+                    </div>
+                  )}
                 </div>
               </div>
 

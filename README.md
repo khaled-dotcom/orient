@@ -269,8 +269,25 @@ smartclaim-ai-v0.3/
 | Python     | 3.10+            | `python --version`    |
 | Node.js    | 18+              | `node --version`      |
 | npm        | 9+               | `npm --version`       |
+| Docker     | latest           | `docker --version`    |
 
-### 1. Run the Backend
+### 1. Run with Docker (Recommended)
+
+The easiest way to get the project running is using Docker Compose:
+
+```bash
+docker-compose up --build
+```
+
+The application will be available at:
+- **UI**: http://localhost
+- **API Docs**: http://localhost/api/docs
+
+> **Note:** Login using `admin` / `password`.
+
+### 2. Run Locally (Without Docker)
+
+#### Backend Setup
 
 ```powershell
 cd backend
@@ -284,7 +301,7 @@ The API is now live at:
 - **Swagger docs**: http://127.0.0.1:8000/docs
 - **Health check**: http://127.0.0.1:8000/health
 
-### 2. Run the Frontend
+#### Frontend Setup
 
 Open a **second terminal**:
 

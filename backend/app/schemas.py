@@ -100,6 +100,9 @@ class ClaimRead(BaseModel):
     customer: Optional[CustomerRead] = None
     vehicle: Optional[VehicleRead] = None
 
+class ClaimStatusUpdate(BaseModel):
+    status: Literal["pending", "needs_review", "approved", "rejected"]
+
 # --- Analysis Schemas ---
 class AnalysisRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)

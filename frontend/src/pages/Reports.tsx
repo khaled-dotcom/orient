@@ -1,6 +1,31 @@
 import { FileText, Download, Filter, BarChart, TrendingUp, PieChart as PieChartIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { api } from "../api";
 
 export default function Reports() {
+  const [summary, setSummary] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchSummary() {
+      try {
+        const data = await api.getReportsSummary();
+        setSummary(data);
+      } catch (err) {
+        console.error("Failed to load reports summary", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchSummary();
+  }, []);
+
+  const formatCurrency = (val: number) => {
+    if (val >= 1000000) return (val / 1000000).toFixed(1) + 'M EGP';
+    if (val >= 1000) return (val / 1000).toFixed(1) + 'K EGP';
+    return val + ' EGP';
+  };
+
   return (
     <div>
       <div className="page-toolbar" style={{ marginBottom: 20, display: 'flex', justifyContent: 'space-between' }}>
@@ -19,20 +44,20 @@ export default function Reports() {
 
       <div className="report-summary-bar">
         <div className="report-kpi">
-          <span>Total Processed</span>
-          <strong>2,481</strong>
+          <span>Total Claims</span>
+          <strong>{loading ? "..." : summary?.total_claims || 0}</strong>
         </div>
         <div className="report-kpi">
           <span>Avg Resolution</span>
-          <strong>4.2 days</strong>
+          <strong>{loading ? "..." : `${summary?.avg_resolution_days || 0} days`}</strong>
         </div>
         <div className="report-kpi">
           <span>AI Approval Rate</span>
-          <strong>76%</strong>
+          <strong>{loading ? "..." : `${summary?.ai_approval_rate || 0}%`}</strong>
         </div>
         <div className="report-kpi">
           <span>Total Payout</span>
-          <strong>14.2M EGP</strong>
+          <strong>{loading ? "..." : formatCurrency(summary?.total_payout || 0)}</strong>
         </div>
       </div>
 

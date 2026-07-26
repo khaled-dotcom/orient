@@ -60,6 +60,11 @@ export const api = {
     }),
   analyzeClaim: (id: number) =>
     fetchWithAuth(`/claims/${id}/analyze`, { method: "POST" }),
+  updateClaimStatus: (id: number, status: string) =>
+    fetchWithAuth(`/claims/${id}/status`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    }),
     
   // Customers & Vehicles
   getCustomers: () => fetchWithAuth("/customers"),
@@ -77,4 +82,7 @@ export const api = {
 
   // Analyses
   getAnalyses: (claimId: number) => fetchWithAuth(`/claims/${claimId}/analyses`),
+  
+  // Reports
+  getReportsSummary: () => fetchWithAuth("/reports/summary"),
 };

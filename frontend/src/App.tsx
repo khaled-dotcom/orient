@@ -35,6 +35,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
 // --- Authenticated App Shell — fetches data after login ---
 function AuthenticatedApp() {
+  const { token, loading: authLoading } = useAuth();
   const [claims, setClaims] = useState<Claim[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -46,6 +47,8 @@ function AuthenticatedApp() {
       const data = await api.getClaims();
       setClaims(data);
     } catch (err: any) {
+      // Don't show error if it's just an auth issue — AuthContext handles that
+      if (err.message === "Unauthorized") return;
       setError(err.message || "Failed to connect to the backend API.");
     } finally {
       setLoading(false);
@@ -53,8 +56,13 @@ function AuthenticatedApp() {
   }, []);
 
   useEffect(() => {
-    void loadClaims();
-  }, [loadClaims]);
+    // Only fetch claims once auth has finished loading AND we have a valid token
+    if (!authLoading && token) {
+      void loadClaims();
+    } else if (!authLoading && !token) {
+      setLoading(false);
+    }
+  }, [authLoading, token, loadClaims]);
 
   return (
     <Routes>
